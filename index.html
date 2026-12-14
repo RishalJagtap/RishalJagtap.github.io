@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rishal Jagtap</title>
+<meta name="claude:search" content="A clean, minimal personal academic and portfolio website for an ML engineer and researcher. Visitors scroll through research on malaria outbreak forecasting, talks, industry experience, projects, education and skills, with a sticky section nav and fade-in sections. Styled like a modern tech company product page with a network graph illustration.">
+<meta name="description" content="Rishal Jagtap: ML engineer and researcher working on machine learning for public health and disease outbreak forecasting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1113);--ink:light-dark(#0b0c0e,#eef1f3);--mut:light-dark(#5b636b,#9aa3ab);--panel:light-dark(#eef1f3,#181c1f);--line:light-dark(#dde2e6,#262b30);--steel:light-dark(#c3cbd2,#3a4148);--red:#e8251a;--w:1160px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700}
+h3{font-size:19px;font-weight:600;line-height:1.3}
+a{color:inherit}p{margin:0}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+section.band{padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;margin-bottom:48px;align-items:end}
+.sec-head p{color:var(--mut);max-width:60ch}
+@media(max-width:760px){.sec-head{grid-template-columns:minmax(0,1fr);gap:12px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="no-js">
+
+<style>
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.logo{font:600 17px "Inter Tight",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--red);display:block}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;font-size:14px;color:var(--mut);padding:8px 12px;border-radius:8px;min-height:36px;display:flex;align-items:center;transition:color .2s,background .2s}
+nav a:hover{color:var(--ink);background:var(--panel)}
+nav a.on{color:var(--ink);background:var(--panel)}
+nav a:focus-visible,.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:600px){header .wrap{gap:12px}.logo span{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i><span>Rishal Jagtap</span></a>
+    <nav id="nav">
+      <a href="#research">Research</a>
+      <a href="#talks">Talks</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:clamp(48px,8vw,96px) 0 clamp(56px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;margin-bottom:28px}
+.tag b{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 50%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+.hero h1{font-size:clamp(40px,6.4vw,68px);font-weight:700}
+.hero h1 span{color:var(--mut)}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mut);margin:24px 0 36px;max-width:52ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.viz{background:var(--panel);border-radius:20px;padding:20px;position:relative}
+.viz svg{display:block;width:100%;height:auto}
+.viz figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);padding:8px 4px 0}
+.key{display:flex;gap:14px;flex-wrap:wrap}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:9px;height:9px;border-radius:50%;display:block}
+.edge{stroke:var(--steel);stroke-width:1.4}
+.node{transition:r .4s}
+.node.t0{fill:var(--bg);stroke:var(--steel);stroke-width:2}
+.node.t1{fill:var(--mut)}
+.node.t2{fill:var(--red)}
+.ring{fill:none;stroke:var(--red);stroke-width:1.5;animation:ring 2.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="tag"><b></b>Currently applying to CS PhD programs</div>
+      <h1>Rishal Jagtap. <span>Machine learning for public health.</span></h1>
+      <p class="lede">I'm an ML engineer and researcher at the University of Virginia. I build models that forecast disease outbreaks from climate, geospatial and epidemiological data, so health systems can act before the dangerous weeks arrive.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#research">See my research</a>
+        <a class="btn" href="cv.pdf">Download CV</a>
+        <a class="btn" href="https://github.com/RishalJagtap">GitHub</a>
+      </div>
+    </div>
+    <figure class="viz" style="margin:0">
+      <svg id="graph" viewBox="0 0 420 400" role="img" aria-label="Network of 15 Uganda health subregions linked by shared borders, colored by forecast severity tier"></svg>
+      <figcaption>
+        <span>15 health subregions, linked by shared borders. Illustrative.</span>
+        <span class="key"><span><i style="border:2px solid var(--steel)"></i>Low</span><span><i style="background:var(--mut)"></i>Elevated</span><span><i style="background:var(--red)"></i>High</span></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.feature{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.card{background:var(--panel);border-radius:18px;padding:clamp(24px,3vw,36px)}
+.card .meta{font-size:14px;color:var(--mut);margin-bottom:12px}
+.card h3{font-size:clamp(21px,2.2vw,26px);margin-bottom:14px}
+.points{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.points li{padding-left:22px;position:relative}
+.points li::before{content:"";position:absolute;left:0;top:.65em;width:8px;height:2px;background:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:8px}
+.stat b{display:block;font:700 clamp(32px,4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.stat b em{font-style:normal;color:var(--red)}
+.stat span{font-size:14px;color:var(--mut)}
+.thesis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.interests{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px}
+.interests span{padding:10px 16px;border:1px solid var(--line);border-radius:12px;font-size:15px}
+@media(max-width:860px){.feature,.thesis{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="research">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Research</h2>
+      <p>I work on forecasting malaria outbreaks in Uganda, turning rainfall, temperature, vegetation and case data into early warnings that match how health officials actually make decisions.</p>
+    </div>
+
+    <div class="feature reveal">
+      <article class="card">
+        <div class="meta">Research Consultant, UVA · Aug 2026 to present · PI: Dr. Chris Moore</div>
+        <h3>Forecasting malaria severity across Uganda's health subregions</h3>
+        <p class="mut">Predicting exact weekly case counts is hard, and officials don't act on exact counts anyway. So I reframed the problem: forecast clinical severity tiers that match how Uganda's Ministry of Health responds. The model can flag dangerous weeks even when count estimates are imperfect.</p>
+        <ul class="points">
+          <li>Building a graph-attention LSTM (GAT-LSTM) for 1 to 4 week forecasts across 15 health subregions.</li>
+          <li>Subregions are connected by a shared-border graph, so the model learns how outbreaks spread between neighbors.</li>
+          <li>Leading the manuscript for conference or journal submission, and expanding the work to Ebola.</li>
+        </ul>
+        <div class="chips"><span>DHIS2 case data</span><span>CHIRPS rainfall</span><span>MODIS / ERA5</span><span>Graph neural networks</span><span>PyTorch</span></div>
+      </article>
+      <aside class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+        <div class="stats">
+          <div class="stat"><b>15</b><span>health subregions modeled</span></div>
+          <div class="stat"><b>1–4<em>wk</em></b><span>forecast horizon</span></div>
+          <div class="stat"><b>150+</b><span>weeks of multi-source data</span></div>
+          <div class="stat"><b>4</b><span>model families benchmarked</span></div>
+        </div>
+        <p class="mut" style="font-size:15px">Manuscript in preparation: <em>Forecasting malaria outbreaks in Uganda from meteorological and geospatial data</em>. R. Jagtap, et al.</p>
+      </aside>
+    </div>
+
+    <div class="thesis reveal">
+      <article class="card">
+        <div class="meta">Graduate Researcher, UVA · Aug 2025 to Jul 2026 · Advisor: Prof. Rich Nguyen · Cavaliers grant</div>
+        <h3>End-to-end malaria case forecasting pipeline</h3>
+        <ul class="points">
+          <li>Weekly forecasts across 14 regions of Uganda, combining DHIS2 cases, GFS weather features and AlphaEarth geospatial embeddings.</li>
+          <li>Engineered lag and rolling-average features over climate, incidence, elevation, vegetation and hydrology.</li>
+          <li>Compared XGBoost, LSTM, ARIMA and Random Forest with rolling-origin validation (RMSE, MAE, MAPE).</li>
+          <li>Delivered results through an interactive dashboard and a conversational AI tool for clinicians and public health planners.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="meta">M.S. Thesis · University of Virginia · 2025</div>
+        <h3>Modeling the Effects of Meteorological and Geospatial Patterns on Malaria Cases in Uganda</h3>
+        <p class="mut">Advised by Prof. Rich Nguyen, with co-advisors Dr. Chris Moore (Medicine) and Prof. Stephan De Wekker (Environmental Sciences). Under embargo until about the end of 2026.</p>
+      </article>
+    </div>
+
+    <div class="interests reveal">
+      <span>ML for public health</span><span>Disease outbreak forecasting</span><span>Time-series modeling</span><span>Climate and geospatial data</span><span>Applied AI for high-stakes decisions</span><span>Human-AI interaction</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.list{display:grid;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .3s}
+.row:hover{padding-left:8px}
+.row .when{color:var(--mut);font-size:14px}
+.row .pill{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.row .pill.up{border-color:var(--red);color:var(--red)}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.row .pill{justify-self:start}}
+</style>
+<section class="band" id="talks">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Talks</h2>
+      <p>Sharing the work with clinical, quantitative and global health audiences at UVA.</p>
+    </div>
+    <div class="list reveal" id="talkList"></div>
+  </div>
+</section>
+
+<style>
+.tl{display:grid;gap:24px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;padding:32px;border-radius:18px;background:var(--panel)}
+.job .co{font-size:14px;color:var(--mut);margin-top:8px}
+.job .proj{display:grid;gap:20px}
+.job .proj div{padding-left:16px;border-left:2px solid var(--steel)}
+.job .proj b{display:block;font-weight:600;margin-bottom:4px}
+.job .proj p{color:var(--mut);font-size:15px}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px}}
+</style>
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Industry experience</h2>
+      <p>Four years shipping ML pipelines and AI tools for regulated biomedical work.</p>
+    </div>
+    <div class="tl">
+      <article class="job reveal">
+        <div>
+          <h3>ML Engineer and Full-Stack Developer</h3>
+          <div class="co">Equinoxys Inc. · Dec 2022 to present · Remote</div>
+        </div>
+        <div class="proj">
+          <div><b>PrecisionFDA Brain Cancer Challenge</b><p>Built Python and KNIME pipelines for tumor subtype classification from genomic and proteomic data. Optimized caching to cut runtime, and deployed on AWS with reproducibility and compliance controls for regulated biomedical data.</p></div>
+          <div><b>FDA document assistant</b><p>Designed and built a full-stack AI prototype with a Python and Flask backend, LLM-based query matching and contextual responses for regulatory document retrieval. Deployed to AWS for internal use.</p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.pcard{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:18px;border:1px solid var(--line);text-decoration:none;transition:transform .3s,border-color .3s,box-shadow .3s;background:var(--bg)}
+a.pcard:hover{transform:translateY(-4px);border-color:var(--ink)}
+.pcard .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.pcard .award{color:var(--red);font-weight:500}
+.pcard p{color:var(--mut);font-size:15px;flex:1}
+.pcard .stack2{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+</style>
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Projects</h2>
+      <p>Things I've built on my own time and with teams.</p>
+    </div>
+    <div class="grid3" id="projGrid"></div>
+  </div>
+</section>
+
+<style>
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.edu .card h3{margin-bottom:6px}
+.big{font:700 clamp(36px,5vw,52px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:20px 0 4px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.skills h3{font-size:15px;color:var(--mut);font-weight:500;margin-bottom:12px}
+.honors{margin-top:20px}
+.honors ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+.honors li{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.honors li span{color:var(--mut);font-size:14px;flex:none}
+@media(max-width:860px){.edu,.skills,.honors ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Education and skills</h2>
+      <p>Both degrees from the University of Virginia. Finished the M.S. in three semesters instead of four.</p>
+    </div>
+    <div class="edu reveal">
+      <div class="card">
+        <div class="meta">University of Virginia · Dec 2025</div>
+        <h3>M.S. in Computer Science</h3>
+        <div class="big">3.96</div>
+        <div class="mut" style="font-size:14px">GPA out of 4.00</div>
+        <div class="chips"><span>Reinforcement Learning</span><span>Neural Networks</span><span>NLP</span><span>Machine Learning</span><span>Human-Robot Interaction</span></div>
+      </div>
+      <div class="card">
+        <div class="meta">University of Virginia · Dec 2022</div>
+        <h3>B.S. in Computer Science</h3>
+        <p class="mut" style="margin-top:16px">Started at George Mason University and transferred to UVA in my third year. Won first place at ML4VA, leading a team building community health risk models.</p>
+      </div>
+    </div>
+    <div class="skills reveal" id="skillGrid"></div>
+    <div class="card honors reveal">
+      <h3 style="font-size:15px;color:var(--mut);font-weight:500;margin-bottom:16px">Honors and certifications</h3>
+      <ul id="honorList"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.photo{aspect-ratio:3/4;border-radius:20px;background:var(--panel);overflow:hidden;margin:0}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.about p{font-size:clamp(17px,1.6vw,19px);max-width:60ch}
+.about p+p{margin-top:18px}
+@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}.photo{max-width:240px}}
+</style>
+<section class="band" id="about">
+  <div class="wrap about reveal">
+    <figure class="photo"><img src="headshot.jpg" alt="Headshot of Rishal Jagtap" width="780" height="1040" loading="lazy"></figure>
+    <div>
+      <h2 style="margin-bottom:24px">About</h2>
+      <p>I build machine learning systems that forecast disease outbreaks. My focus is spatiotemporal forecasting in data-constrained settings, where the output has to hold up for real health decisions.</p>
+      <p class="mut">At UVA, I lead a research team forecasting malaria severity across Uganda's 15 health subregions with a graph-attention LSTM. My M.S. thesis laid the groundwork, pairing geospatial embeddings with weather data to model malaria cases. I'm also an ML Engineer and Full-Stack Developer at Equinoxys, where I build data pipelines and LLM-powered tools for FDA regulatory work.</p>
+      <p class="mut">Across all of it, I care about AI that makes people more capable, not AI that replaces them. Next, I'm applying to CS PhD programs to keep doing this research full time.</p>
+      <p class="mut">Outside of work, I paint Warhammer miniatures, play Flesh and Blood and Yu-Gi-Oh with my brother, and lift. I'm based in the Herndon, Virginia area.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg);padding:clamp(72px,10vw,120px) 0 40px}
+.contact h2{font-size:clamp(36px,6vw,64px);max-width:16ch}
+.contact .lede{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:8px}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-radius:14px;border:1px solid color-mix(in srgb,var(--bg) 22%,var(--ink));text-decoration:none;transition:border-color .2s,background .2s;min-height:44px}
+.links a:hover{border-color:var(--red);background:color-mix(in srgb,var(--bg) 6%,var(--ink))}
+.links a small{display:block;font-size:13px;opacity:.6;margin-bottom:2px}
+.links a span{overflow-wrap:anywhere}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:80px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--bg) 18%,var(--ink));font-size:13px;opacity:.6}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Let's talk research.</h2>
+    <p class="lede reveal">Always happy to chat about outbreak forecasting, ML for health, or PhD opportunities.</p>
+    <div class="links reveal">
+      <a href="mailto:rishal.jagtap@gmail.com"><div><small>Email</small><span>rishal.jagtap@gmail.com</span></div><span>↗</span></a>
+      <a href="https://github.com/RishalJagtap"><div><small>GitHub</small><span>RishalJagtap</span></div><span>↗</span></a>
+      <a href="https://www.linkedin.com/in/rishal-jagtap-0b3196264"><div><small>LinkedIn</small><span>rishal-jagtap</span></div><span>↗</span></a>
+      <a href="cv.pdf"><div><small>CV</small><span>Download PDF</span></div><span>↗</span></a>
+    </div>
+    <div class="foot"><span>© <span id="yr">2026</span> Rishal Jagtap</span><span>Built with plain HTML and CSS</span></div>
+  </div>
+</section>
+
+<script>
+{
+document.body.classList.remove('no-js');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const talks=[
+  {w:'Dec 2026',t:'Invited update talk',v:'UVA Global Health Infectious Diseases Research Group',p:'Upcoming',up:1},
+  {w:'Nov 4, 2026',t:'Forecasting malaria outbreaks in Uganda',v:'CAMA clinical and quantitative time-series modeling group, UVA',p:'Work in progress'},
+  {w:'2025',t:'M.S. thesis presentation',v:'UVA research group',p:'Thesis'}
+];
+document.getElementById('talkList').innerHTML=talks.map(x=>`<div class="row"><span class="when">${esc(x.w)}</span><div><h3>${esc(x.t)}</h3><div class="mut" style="font-size:15px">${esc(x.v)}</div></div><span class="pill${x.up?' up':''}">${esc(x.p)}</span></div>`).join('');
+
+const projects=[
+  {n:'LearnLab',y:'2026',d:'Type any topic and get a structured lesson, an interactive quiz with hints, and a conversational Go Deeper mode for follow-up questions.',s:'React · TypeScript · Node.js · Express · Claude API',u:'https://github.com/RishalJagtap/LearnLab'},
+  {n:'InterviewBuddy',y:'2026',d:'AI coding interview practice tool with original generated problems and an in-browser code editor. Built to make interview prep less stressful.',s:'React · TypeScript · Express · SQLite · Claude API'},
+  {n:'ML4VA: Machine Learning for Virginia',y:'2021',d:'Led a team of 3 building a predictive model to detect community health risks, with Python pipelines and Tableau dashboards.',s:'Python · Tableau',a:'First Place'}
+];
+document.getElementById('projGrid').innerHTML=projects.map(p=>{
+  const tag=p.u?'a':'div';const href=p.u?` href="${esc(p.u)}"`:'';
+  return `<${tag} class="pcard reveal"${href}><div class="top"><span>${esc(p.y)}</span>${p.a?`<span class="award">${esc(p.a)}</span>`:(p.u?'<span>View on GitHub ↗</span>':'<span>Private repo</span>')}</div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="stack2">${esc(p.s)}</div></${tag}>`}).join('');
+
+const skills=[
+  {h:'ML and data',i:['PyTorch','scikit-learn','XGBoost','Pandas','NumPy','Time-series forecasting','Reinforcement learning','LLM integration','RAG']},
+  {h:'Languages',i:['Python','SQL','TypeScript','JavaScript','Java','C++','Bash']},
+  {h:'Infrastructure',i:['AWS (EC2, S3)','Docker','Linux','Git','CI/CD','Jupyter','KNIME']}
+];
+document.getElementById('skillGrid').innerHTML=skills.map(s=>`<div class="card"><h3>${esc(s.h)}</h3><div class="chips" style="margin:0">${s.i.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+const honors=[['ML4VA First Place Award','2021'],['MIT NCAI Cohort','2023'],['KNIME Analytics Certification','2023'],['Google Intro to Generative AI','2023']];
+document.getElementById('honorList').innerHTML=honors.map(h=>`<li>${esc(h[0])}<span>${esc(h[1])}</span></li>`).join('');
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* hero graph: abstract layout of 15 subregions, edges = shared borders */
+const N=[[70,70],[150,50],[240,45],[330,70],[110,140],[200,120],[290,135],[370,150],[60,215],[150,210],[240,200],[330,225],[110,290],[210,300],[310,310]];
+const E=[[0,1],[1,2],[2,3],[0,4],[1,4],[1,5],[2,5],[2,6],[3,6],[3,7],[4,5],[5,6],[6,7],[4,8],[4,9],[5,9],[5,10],[6,10],[6,11],[7,11],[8,9],[9,10],[10,11],[8,12],[9,12],[9,13],[10,13],[10,14],[11,14],[12,13],[13,14]];
+const tiers=[[0,0,1,0,0,1,2,1,0,0,1,2,0,0,1],[0,1,1,0,0,1,1,2,0,1,2,2,0,0,1],[0,0,0,0,1,0,1,1,1,2,1,1,0,1,0],[1,0,0,0,1,1,0,0,2,1,0,0,1,1,0]];
+const svg=document.getElementById('graph');
+svg.innerHTML=E.map(([a,b])=>`<line class="edge" x1="${N[a][0]}" y1="${N[a][1]+15}" x2="${N[b][0]}" y2="${N[b][1]+15}"/>`).join('')+
+  N.map((p,i)=>`<circle class="ring" id="r${i}" cx="${p[0]}" cy="${p[1]+15}" r="11" style="display:none"/><circle class="node" id="n${i}" cx="${p[0]}" cy="${p[1]+15}" r="11"/>`).join('')+
+  `<text x="10" y="390" font-size="13" fill="currentColor" style="color:var(--mut)" font-family="Inter,sans-serif" id="wk">Forecast: week +1</text>`;
+let k=0;
+const paint=()=>{tiers[k].forEach((t,i)=>{document.getElementById('n'+i).setAttribute('class','node t'+t);document.getElementById('r'+i).style.display=t===2?'':'none'});document.getElementById('wk').textContent='Forecast: week +'+(k+1);k=(k+1)%tiers.length};
+paint();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still)setInterval(paint,2600);
+
+/* fade-in on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* highlight current section in nav */
+const links=[...document.querySelectorAll('#nav a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)spy.observe(s)});
+}
+</script>
+</body>
+</html>
