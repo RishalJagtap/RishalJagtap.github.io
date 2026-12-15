@@ -145,7 +145,7 @@ nav a:focus-visible,.btn:focus-visible{outline:2px solid var(--red);outline-offs
         <ul class="points">
           <li>Building a graph-attention LSTM (GAT-LSTM) for 1 to 4 week forecasts across 15 health subregions.</li>
           <li>Subregions are connected by a shared-border graph, so the model learns how outbreaks spread between neighbors.</li>
-          <li>Leading the manuscript for conference or journal submission, and expanding the work to Ebola.</li>
+          <li>Leading the manuscript for conference or journal submission. Planned extension to Ebola.</li>
         </ul>
         <div class="chips"><span>DHIS2 case data</span><span>CHIRPS rainfall</span><span>MODIS / ERA5</span><span>Graph neural networks</span><span>PyTorch</span></div>
       </article>
@@ -156,7 +156,7 @@ nav a:focus-visible,.btn:focus-visible{outline:2px solid var(--red);outline-offs
           <div class="stat"><b>150+</b><span>weeks of multi-source data</span></div>
           <div class="stat"><b>4</b><span>model families benchmarked</span></div>
         </div>
-        <p class="mut" style="font-size:15px">Manuscript in preparation: <em>Forecasting malaria outbreaks in Uganda from meteorological and geospatial data</em>. R. Jagtap, et al.</p>
+        <p class="mut" style="font-size:15px">Manuscript in preparation: <em>Predicting severity levels of malaria in Uganda from meteorological and geospatial data</em> (working title). R. Jagtap, et al.</p>
       </aside>
     </div>
 
@@ -166,6 +166,7 @@ nav a:focus-visible,.btn:focus-visible{outline:2px solid var(--red);outline-offs
         <h3>End-to-end malaria case forecasting pipeline</h3>
         <ul class="points">
           <li>Built an end-to-end ML pipeline for weekly malaria case forecasting across 14 regions of Uganda, integrating DHIS2 case data, GFS weather features, and AlphaEarth geospatial embeddings.</li>
+          <li>Engineered lag and rolling-average features over 150+ weeks of multi-source data covering climate, incidence, elevation, vegetation, and hydrology.</li>
           <li>Compared XGBoost, LSTM, ARIMA, and Random Forest models using rolling-origin validation (RMSE, MAE, MAPE).</li>
         </ul>
       </article>
@@ -343,8 +344,8 @@ document.body.classList.remove('no-js');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const talks=[
-  {w:'Nov 4, 2026',t:'Forecasting malaria outbreaks in Uganda',v:'Work-in-progress presentation, CAMA clinical and quantitative time-series modeling group, UVA',p:'Work in progress'},
   {w:'Late 2026 to early 2027',t:'Invited update talk',v:'UVA Global Health Infectious Diseases Research Group, Charlottesville, VA',p:'Upcoming',up:1},
+  {w:'Nov 4, 2026',t:'Forecasting malaria outbreaks in Uganda',v:'Work-in-progress presentation, CAMA clinical and quantitative time-series modeling group, UVA',p:'Work in progress'},
   {w:'2025',t:'M.S. thesis presentation',v:'UVA research group',p:'Thesis'}
 ];
 document.getElementById('talkList').innerHTML=talks.map(x=>`<div class="row"><span class="when">${esc(x.w)}</span><div><h3>${esc(x.t)}</h3><div class="mut" style="font-size:15px">${esc(x.v)}</div></div><span class="pill${x.up?' up':''}">${esc(x.p)}</span></div>`).join('');
@@ -366,7 +367,7 @@ const skills=[
 ];
 document.getElementById('skillGrid').innerHTML=skills.map(s=>`<div class="card"><h3>${esc(s.h)}</h3><div class="chips" style="margin:0">${s.i.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
 
-const honors=[['ML4VA First Place Award','2021'],["Dean's List, George Mason University",'Fall 2018, Spring 2019, Fall 2019'],['NCAI Certificate, MIT Professional Education','2023'],['KNIME Analytics Certification','2023'],['Google Intro to Generative AI','2023']];
+const honors=[['ML4VA First Place Award','2021'],['NCAI Certificate, MIT Professional Education','2023'],['KNIME Analytics Certification','2023'],['Google Intro to Generative AI','2023']];
 document.getElementById('honorList').innerHTML=honors.map(h=>`<li>${esc(h[0])}<span>${esc(h[1])}</span></li>`).join('');
 
 document.getElementById('yr').textContent=new Date().getFullYear();
